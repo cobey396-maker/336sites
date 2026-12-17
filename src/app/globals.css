@@ -27,20 +27,32 @@
   --color-mint-400: #5be3bf;
   --color-mint-500: #34d3a9;
   --color-mint-600: #17b78e;
-  --color-mint-700: #0c7a5e;
+  --color-mint-700: #0a6b52;
 
   /* Neutrals tuned to the teal hue so greys never read cold */
   --color-ink: #0a1614;
   --color-body: #3d4f4c;
-  --color-subtle: #566b67;
-  --color-line: #d9e7e3;
+  --color-subtle: #4f6360;
+  --color-line: #dcd6c6;
 
-  /* Page surfaces, lightest to deepest. Cards stay pure white (--color-card)
-     so they lift off the tinted canvas instead of dissolving into it. */
+  /* Page surfaces. The page alternates full-bleed colour bands against a warm
+     cream canvas, so the rhythm comes from the band edges rather than from
+     cards floating on a tinted wash. */
   --color-card: #ffffff;
-  --color-background: #f4faf7;
-  --color-surface: #e2efeb;
-  --color-tint: #e8f8f1;
+  --color-background: #f2efe6;   /* cream canvas */
+  --color-surface: #e8e3d6;      /* deeper cream, for the quieter band */
+  --color-tint: #ecf6f1;         /* mint-leaning tint, kept for small washes */
+
+  /* Full-bleed bands. --color-band is light enough to read as a colour block
+     and dark enough for white body text (5.51:1). */
+  --color-band: var(--color-teal-500);
+  --color-band-deep: var(--color-teal-800);
+  --color-on-band: #ffffff;
+  --color-on-band-muted: var(--color-mint-200);  /* 4.55:1 on the band */
+
+  /* De-emphasised words inside a large headline. 3.26:1 on cream — above the
+     3:1 bar for large text, which is the only size it is ever used at. */
+  --color-muted-head: #7d8683;
 
   /* Semantic aliases used throughout the UI */
   --color-foreground: var(--color-ink);
@@ -69,8 +81,8 @@
   --radius-xl: 1.25rem;
   --radius-2xl: 1.75rem;
 
-  --shadow-soft: 0 1px 2px rgb(4 37 35 / 0.04), 0 8px 24px -12px rgb(4 37 35 / 0.14);
-  --shadow-lift: 0 2px 4px rgb(4 37 35 / 0.05), 0 18px 40px -18px rgb(4 37 35 / 0.22);
+  --shadow-soft: none;
+  --shadow-lift: none;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -97,10 +109,15 @@
 
   h1, h2, h3, h4 {
     color: var(--color-ink);
-    font-weight: 700;
-    letter-spacing: -0.022em;
-    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.032em;
+    line-height: 1.04;
     text-wrap: balance;
+  }
+
+  h3, h4 {
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
 
   p {
@@ -137,40 +154,56 @@
     animation: reveal 0.7s var(--ease-out-soft) both;
   }
 
-  /* Soft brand washes. Layered behind sections so the page reads as a tinted
-     canvas rather than a stack of white boxes. */
+  /* Full-bleed colour band. Sections alternate band / cream so the page reads
+     as stacked colour blocks rather than cards on a wash. */
+  .band {
+    background-color: var(--color-band);
+    color: var(--color-on-band);
+    background-image:
+      radial-gradient(48rem 30rem at 92% 118%, rgb(255 255 255 / 0.09), transparent 62%),
+      radial-gradient(40rem 28rem at -6% 112%, rgb(4 37 35 / 0.18), transparent 64%);
+  }
+
+  .band-deep {
+    background-color: var(--color-band-deep);
+    color: var(--color-on-band);
+  }
+
+  /* Kept names so existing sections keep working; all four now resolve against
+     the cream canvas instead of the old near-white one. */
   .wash-hero {
     background-image:
-      radial-gradient(58rem 34rem at 88% -12%, rgb(52 211 169 / 0.20), transparent 62%),
-      radial-gradient(46rem 30rem at -8% 4%, rgb(8 74 68 / 0.07), transparent 60%);
+      radial-gradient(54rem 34rem at 90% 112%, rgb(255 255 255 / 0.10), transparent 62%),
+      radial-gradient(44rem 30rem at -8% 106%, rgb(4 37 35 / 0.18), transparent 64%);
   }
 
   .wash-top {
     background-image:
-      radial-gradient(44rem 22rem at 78% -30%, rgb(52 211 169 / 0.16), transparent 65%),
-      linear-gradient(180deg, var(--color-tint) 0%, var(--color-surface) 100%);
+      radial-gradient(42rem 24rem at 86% 124%, rgb(255 255 255 / 0.09), transparent 64%);
   }
 
   .wash-band {
-    background-image: linear-gradient(
-      180deg,
-      var(--color-background) 0%,
-      var(--color-surface) 18%,
-      var(--color-surface) 82%,
-      var(--color-background) 100%
-    );
+    background-color: var(--color-surface);
+    background-image: none;
   }
 
   .wash-mint {
     background-image:
-      radial-gradient(40rem 24rem at 12% 0%, rgb(52 211 169 / 0.14), transparent 62%),
-      linear-gradient(180deg, var(--color-tint) 0%, var(--color-background) 70%);
+      radial-gradient(38rem 22rem at 10% -4%, rgb(52 211 169 / 0.16), transparent 60%);
   }
 
   .grid-lines {
     background-image:
       linear-gradient(to right, rgb(4 37 35 / 0.045) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(4 37 35 / 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* Same grid, inverted, for use inside a colour band. */
+  .grid-lines-light {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
     background-size: 72px 72px;
   }
 }

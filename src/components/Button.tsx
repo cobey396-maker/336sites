@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "mint";
+type Variant = "primary" | "secondary" | "ghost" | "mint" | "white" | "outlineLight";
 type Size = "md" | "lg";
 
 const base =
@@ -10,12 +10,16 @@ const base =
   "active:translate-y-px disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-teal-700 text-white shadow-[var(--shadow-soft)] hover:bg-teal-600 hover:shadow-[var(--shadow-lift)]",
+  primary: "bg-teal-700 text-white hover:bg-teal-600",
   secondary:
-    "border border-line bg-white text-ink hover:border-teal-300 hover:bg-teal-50",
+    "border border-line bg-white text-ink hover:border-teal-400 hover:bg-teal-50",
   ghost: "text-teal-700 hover:bg-teal-50",
-  mint: "bg-mint-400 text-teal-900 hover:bg-mint-300 shadow-[var(--shadow-soft)]",
+  mint: "bg-mint-400 text-teal-900 hover:bg-mint-300",
+  /* For use on a colour band: a white pill, as in the reference nav and hero. */
+  white: "bg-white text-ink hover:bg-mint-100",
+  /* The quiet partner to `white`, also for use on a band. */
+  outlineLight:
+    "border border-white/45 text-white hover:border-white hover:bg-white/10",
 };
 
 /** Min height 44px on every size — touch target guidance, not a suggestion. */

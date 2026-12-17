@@ -7,10 +7,19 @@ import { HollySprig } from "@/components/holiday/Decorations";
  * Swap the <LogoMark /> SVG for the real mark when it exists — everything
  * else (sizing, spacing, colours) will keep working.
  */
-export function LogoMark({ className = "" }: { className?: string }) {
+export function LogoMark({
+  className = "",
+  tone = "dark",
+}: {
+  className?: string;
+  tone?: "dark" | "light";
+}) {
+  const light = tone === "light";
   return (
     <span
-      className={`grid aspect-square place-items-center rounded-[0.7rem] bg-teal-700 text-white ${className}`}
+      className={`grid aspect-square place-items-center rounded-[0.7rem] ${
+        light ? "bg-white text-teal-700" : "bg-teal-700 text-white"
+      } ${className}`}
       aria-hidden="true"
     >
       <svg viewBox="0 0 32 32" className="h-[58%] w-[58%]" fill="none">
@@ -22,7 +31,7 @@ export function LogoMark({ className = "" }: { className?: string }) {
         />
         <path
           d="M12.5 16H17c2.5 0 4.5 2 4.5 4.5S19.5 25 17 25h-6.5C8.6 25 7 23.4 7 21.5"
-          stroke="var(--color-mint-400)"
+          stroke={light ? "var(--color-mint-600)" : "var(--color-mint-400)"}
           strokeWidth="2.6"
           strokeLinecap="round"
         />
@@ -45,7 +54,7 @@ export function Logo({
       aria-label={`${site.name} — home`}
     >
       <span className="relative">
-        <LogoMark className="h-9 w-9 transition-transform duration-300 group-hover:-translate-y-0.5" />
+        <LogoMark tone={tone} className="h-9 w-9 transition-transform duration-300 group-hover:-translate-y-0.5" />
         {site.holiday ? (
           <HollySprig className="pointer-events-none absolute -right-2 -top-2 h-4 w-5 -rotate-12 drop-shadow-sm" />
         ) : null}
@@ -60,7 +69,7 @@ export function Logo({
         </span>
         <span
           className={`mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.18em] ${
-            tone === "light" ? "text-mint-300" : "text-teal-600"
+            tone === "light" ? "text-mint-200" : "text-teal-600"
           }`}
         >
           Greensboro, NC

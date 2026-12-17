@@ -11,47 +11,47 @@ import { SnowCap, Snowflake } from "@/components/holiday/Decorations";
 
 function Hero() {
   return (
-    <section className="wash-hero relative overflow-hidden pt-14 pb-18 md:pt-20 md:pb-24">
+    <section className="band wash-hero relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
       <div
-        className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_65%)]"
+        className="grid-lines-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_bottom_right,black,transparent_68%)]"
         aria-hidden="true"
       />
       <div className="container-x relative">
         <div className="grid items-center gap-14 xl:grid-cols-[1.22fr_0.78fr] xl:gap-14">
           <div className="reveal">
-            <Eyebrow>
+            <Eyebrow tone="light">
               {site.holiday ? (
-                <Snowflake className="h-3.5 w-3.5 text-mint-500" />
+                <Snowflake className="h-3.5 w-3.5 text-mint-200" />
               ) : null}
               Web design · Greensboro, NC
             </Eyebrow>
-            <h1 className="mt-5 text-[clamp(2.2rem,1.5rem+3.1vw,3.55rem)]">
+            {/* Two-tone emphasis: the setup carries in white, the payoff in
+                mint. Both sit well above the 3:1 large-text bar on the band. */}
+            <h1 className="mt-5 text-[clamp(2.4rem,1.5rem+3.4vw,3.6rem)] text-white">
               Websites that make small businesses{" "}
-              <span className="text-teal-700 [-webkit-box-decoration-break:clone] [box-decoration-break:clone] bg-[linear-gradient(to_top,rgb(140_239_211/0.55)_0,rgb(140_239_211/0.55)_0.16em,transparent_0.16em)]">
-                impossible to scroll past
-              </span>
+              <span className="text-mint-300">impossible to scroll past</span>
             </h1>
-            <p className="mt-6 max-w-xl text-[1.1rem]">
+            <p className="mt-7 max-w-xl text-[1.1rem] text-mint-100">
               I design and build fast, modern sites for businesses in the Triad and
               beyond — with clear pricing, a real launch date, and no template
               recycled from someone else&apos;s brand.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact" size="lg">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/contact" variant="white" size="lg">
                 Get a free quote
                 <ArrowRightIcon className="h-[1.1rem] w-[1.1rem]" />
               </ButtonLink>
-              <ButtonLink href="/portfolio" variant="secondary" size="lg">
+              <ButtonLink href="/portfolio" variant="outlineLight" size="lg">
                 See recent work
               </ButtonLink>
             </div>
 
-            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-[0.92rem] font-medium">
+            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2.5 text-[0.92rem] font-medium text-white">
               {["Fixed price, quoted upfront", "Live in about a week", "You own everything"].map(
                 (item) => (
                   <li key={item} className="flex items-center gap-2">
-                    <CheckIcon className="h-4 w-4 text-teal-600" />
+                    <CheckIcon className="h-4 w-4 text-mint-300" />
                     {item}
                   </li>
                 ),
@@ -62,13 +62,19 @@ function Hero() {
           <HeroVisual />
         </div>
 
-        <dl className="mt-18 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:mt-20 md:grid-cols-4">
+        {/* Stat strip: hairline dividers rather than boxes, as in the reference.
+            <dt> still precedes <dd> in the DOM; the order utilities only flip
+            the visual stacking so the numerals align across the row. */}
+        <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-9 border-t border-white/20 pt-9 md:mt-20 md:grid-cols-4 md:gap-y-0 md:divide-x md:divide-white/20">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col bg-white px-6 py-7 text-center">
-              <dt className="order-2 mt-1.5 text-[0.82rem] font-medium text-subtle">
+            <div
+              key={stat.label}
+              className="flex flex-col md:px-8 md:first:pl-0 md:last:pr-0"
+            >
+              <dt className="order-2 mt-2 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-mint-200">
                 {stat.label}
               </dt>
-              <dd className="text-[1.75rem] font-extrabold tracking-tight text-ink">
+              <dd className="order-1 text-[clamp(1.9rem,1.2rem+1.9vw,2.7rem)] font-extrabold tracking-tight text-white">
                 {stat.value}
               </dd>
             </div>
@@ -86,7 +92,7 @@ function HeroVisual() {
       className="reveal relative mx-auto w-full max-w-xl [animation-delay:120ms] xl:max-w-none"
       aria-hidden="true"
     >
-      <div className="relative rounded-2xl border border-line bg-white p-3 shadow-[var(--shadow-lift)]">
+      <div className="relative rounded-2xl border border-white/25 bg-white p-3">
         {site.holiday ? (
           <SnowCap className="pointer-events-none absolute inset-x-2 -top-2 h-4 w-[calc(100%-1rem)]" />
         ) : null}
@@ -160,18 +166,19 @@ function ServicesPreview() {
 
 function Process() {
   return (
-    <Section tone="surface">
+    <Section tone="band">
       <SectionHeading
         eyebrow="How it works"
         title="Four steps, no mystery"
         lead="You always know what happens next, what it costs, and when it goes live."
         align="center"
+        tone="light"
       />
       <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {processSteps.map((step) => (
           <li
             key={step.step}
-            className="relative rounded-xl border border-line bg-white p-7"
+            className="relative rounded-xl bg-white p-7 text-body"
           >
             <span className="text-[0.8rem] font-extrabold tracking-[0.16em] text-mint-700">
               {step.step}
@@ -215,7 +222,7 @@ function WorkPreview() {
 
 function PricingPreview() {
   return (
-    <Section tone="mint">
+    <Section tone="surface">
       <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
         <SectionHeading
           eyebrow="Pricing"

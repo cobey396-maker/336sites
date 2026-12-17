@@ -30,11 +30,11 @@ export default function ServicesPage() {
         lead="Most shops start with a 48-hour repair and stay on a care plan. Pick one or the whole lot — scope and price are agreed before any work starts."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/contact" size="lg">
+          <ButtonLink href="/contact" variant="white" size="lg">
             Get a free quote
             <ArrowRightIcon className="h-[1.1rem] w-[1.1rem]" />
           </ButtonLink>
-          <ButtonLink href="/pricing" variant="secondary" size="lg">
+          <ButtonLink href="/pricing" variant="outlineLight" size="lg">
             See pricing
           </ButtonLink>
         </div>
@@ -90,15 +90,16 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      <Section tone="mint">
+      <Section tone="band">
         <SectionHeading
           eyebrow="Process"
           title="What working together looks like"
           align="center"
+          tone="light"
         />
         <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step) => (
-            <li key={step.step} className="rounded-xl border border-line bg-white p-7">
+            <li key={step.step} className="rounded-xl bg-white p-7 text-body">
               <span className="text-[0.8rem] font-extrabold tracking-[0.16em] text-mint-700">
                 {step.step}
               </span>

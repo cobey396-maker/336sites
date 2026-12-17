@@ -43,7 +43,7 @@ export default function PricingPage() {
             "No long-term contracts",
           ].map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <CheckIcon className="h-4 w-4 text-teal-600" />
+              <CheckIcon className="h-4 w-4 text-mint-300" />
               {item}
             </li>
           ))}
@@ -69,7 +69,7 @@ export default function PricingPage() {
       </Section>
 
       {/* 3 — Care plans */}
-      <Section tone="mint">
+      <Section>
         <div className="grid gap-12 lg:grid-cols-[0.58fr_1.42fr] lg:items-start lg:gap-12">
           <SectionHeading
             eyebrow="Care plans"
@@ -81,7 +81,7 @@ export default function PricingPage() {
       </Section>
 
       {/* 4 — Add-on */}
-      <Section>
+      <Section tone="surface">
         <SectionHeading
           eyebrow="Add-on"
           title="Catch the calls you miss"
@@ -93,7 +93,7 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <Section tone="surface">
+      <Section>
         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-start lg:gap-16">
           <SectionHeading eyebrow="Questions" title="The things everyone asks" />
           <FAQ />

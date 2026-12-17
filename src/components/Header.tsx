@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { ButtonLink } from "@/components/Button";
-import { CloseIcon, MenuIcon, PhoneIcon } from "@/components/Icons";
+import { ArrowRightIcon, CloseIcon, MenuIcon, PhoneIcon } from "@/components/Icons";
 import { nav, site } from "@/lib/site";
 import { StringLights } from "@/components/holiday/Decorations";
 
@@ -42,12 +42,17 @@ export function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  /* Every page opens on a colour band, so at scroll-top the header paints the
+     band colour and meets it seamlessly. The mobile panel is cream, so opening
+     it switches the bar to its scrolled appearance. */
+  const onBand = !scrolled && !open;
+
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled
-          ? "border-line bg-background/80 backdrop-blur-md"
-          : "border-transparent bg-background"
+        onBand
+          ? "border-transparent bg-[var(--color-band)]"
+          : "border-line bg-background/85 backdrop-blur-md"
       }`}
     >
       <a
@@ -58,7 +63,7 @@ export function Header() {
       </a>
 
       <div className="container-x flex h-19 items-center justify-between gap-3 md:gap-6">
-        <Logo />
+        <Logo tone={onBand ? "light" : "dark"} />
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -69,14 +74,20 @@ export function Header() {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`relative inline-flex min-h-11 items-center rounded-full px-4 text-[0.94rem] font-semibold transition-colors duration-200 ${
                     isActive(item.href)
-                      ? "text-teal-700"
-                      : "text-body hover:text-ink"
+                      ? onBand
+                        ? "text-white"
+                        : "text-teal-700"
+                      : onBand
+                        ? "text-white/90 hover:text-white"
+                        : "text-body hover:text-ink"
                   }`}
                 >
                   {item.label}
                   {isActive(item.href) ? (
                     <span
-                      className="absolute inset-x-4 bottom-1.5 h-0.5 rounded-full bg-mint-500"
+                      className={`absolute inset-x-4 bottom-1.5 h-0.5 rounded-full ${
+                        onBand ? "bg-mint-300" : "bg-mint-500"
+                      }`}
                       aria-hidden="true"
                     />
                   ) : null}
@@ -89,12 +100,19 @@ export function Header() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={site.phoneHref}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[0.94rem] font-semibold text-ink transition-colors duration-200 hover:text-teal-700"
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[0.94rem] font-semibold transition-colors duration-200 ${
+              onBand ? "text-white hover:text-mint-200" : "text-ink hover:text-teal-700"
+            }`}
           >
-            <PhoneIcon className="h-4 w-4 text-teal-600" />
+            <PhoneIcon
+              className={`h-4 w-4 ${onBand ? "text-mint-300" : "text-teal-600"}`}
+            />
             {site.phone}
           </a>
-          <ButtonLink href="/contact">Get a quote</ButtonLink>
+          <ButtonLink href="/contact" variant={onBand ? "white" : "primary"}>
+            Get a quote
+            <ArrowRightIcon className="h-4 w-4" />
+          </ButtonLink>
         </div>
 
         {/* Tap-to-call, always visible on mobile — the fastest path for a
@@ -102,7 +120,11 @@ export function Header() {
         <a
           href={site.phoneHref}
           aria-label={`Call ${site.phone}`}
-          className="inline-grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-teal-700 text-white transition-colors duration-200 hover:bg-teal-600 lg:hidden"
+          className={`inline-grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-colors duration-200 lg:hidden ${
+            onBand
+              ? "bg-white text-teal-700 hover:bg-mint-100"
+              : "bg-teal-700 text-white hover:bg-teal-600"
+          }`}
         >
           <PhoneIcon className="h-[1.1rem] w-[1.1rem]" />
         </a>
@@ -113,7 +135,11 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="-ml-1 inline-grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:bg-surface lg:hidden"
+          className={`-ml-1 inline-grid h-11 w-11 cursor-pointer place-items-center rounded-full border transition-colors duration-200 lg:hidden ${
+            onBand
+              ? "border-white/45 text-white hover:bg-white/10"
+              : "border-line text-ink hover:bg-surface"
+          }`}
         >
           {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
         </button>

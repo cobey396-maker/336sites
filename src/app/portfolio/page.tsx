@@ -84,7 +84,7 @@ export default function PortfolioPage() {
         </div>
       </Section>
 
-      <Section tone="mint">
+      <Section>
         <div className="rounded-2xl border border-dashed border-teal-200 bg-white/70 px-7 py-12 text-center md:px-16">
           <h2 className="text-[clamp(1.4rem,1.1rem+1.4vw,2rem)]">
             Want to see something closer to your industry?

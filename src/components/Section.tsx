@@ -8,18 +8,19 @@ export function Section({
 }: {
   children: ReactNode;
   className?: string;
-  tone?: "default" | "surface" | "mint" | "dark";
+  tone?: "default" | "surface" | "mint" | "band" | "dark";
   id?: string;
 }) {
   const tones = {
     default: "bg-background",
     surface: "wash-band bg-surface",
     mint: "wash-mint bg-background",
-    dark: "bg-teal-900 text-teal-100",
+    band: "band",
+    dark: "band-deep",
   } as const;
 
   return (
-    <section id={id} className={`${tones[tone]} py-18 md:py-24 ${className}`}>
+    <section id={id} className={`${tones[tone]} py-20 md:py-28 ${className}`}>
       <div className="container-x">{children}</div>
     </section>
   );
@@ -35,11 +36,11 @@ export function Eyebrow({
   return (
     <span
       className={`inline-flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.18em] ${
-        tone === "light" ? "text-mint-300" : "text-teal-600"
+        tone === "light" ? "text-mint-200" : "text-teal-600"
       }`}
     >
       <span
-        className={`h-px w-6 ${tone === "light" ? "bg-mint-400" : "bg-teal-300"}`}
+        className={`h-px w-6 ${tone === "light" ? "bg-mint-300" : "bg-teal-300"}`}
         aria-hidden="true"
       />
       {children}
@@ -66,7 +67,7 @@ export function SectionHeading({
     >
       {eyebrow ? <Eyebrow tone={tone === "light" ? "light" : "default"}>{eyebrow}</Eyebrow> : null}
       <h2
-        className={`mt-4 text-[clamp(1.75rem,1.15rem+2.4vw,2.75rem)] ${
+        className={`mt-4 text-[clamp(2rem,1.3rem+3vw,3.2rem)] ${
           tone === "light" ? "text-white" : ""
         }`}
       >
@@ -74,8 +75,8 @@ export function SectionHeading({
       </h2>
       {lead ? (
         <p
-          className={`mt-4 text-[1.05rem] ${
-            tone === "light" ? "text-teal-100" : "text-body"
+          className={`mt-5 text-[1.05rem] ${
+            tone === "light" ? "text-mint-100" : "text-body"
           }`}
         >
           {lead}
