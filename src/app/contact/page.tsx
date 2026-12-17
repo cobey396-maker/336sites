@@ -90,7 +90,7 @@ export default function ContactPage() {
                     {href ? (
                       <a
                         href={href}
-                        className="flex items-start gap-4 rounded-xl border border-line bg-white p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-[var(--shadow-soft)]"
+                        className="flex items-start gap-4 rounded-xl border border-line bg-white p-5 transition-colors duration-150 hover:border-teal-400"
                       >
                         {content}
                       </a>

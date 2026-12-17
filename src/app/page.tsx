@@ -225,7 +225,7 @@ function PricingPreview() {
         <div className="grid gap-4 sm:grid-cols-2">
           <Link
             href="/pricing"
-            className="group rounded-xl border border-teal-700 bg-teal-900 p-6 text-teal-100 transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
+            className="group rounded-xl border border-teal-700 bg-teal-900 p-6 text-teal-100 transition-colors duration-150 hover:border-mint-400"
           >
             <p className="text-[0.8rem] font-bold uppercase tracking-[0.14em] text-mint-300">
               {repair.name}
@@ -253,7 +253,7 @@ function PricingPreview() {
 
           <Link
             href="/pricing"
-            className="group rounded-xl border border-line bg-white p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-[var(--shadow-soft)]"
+            className="group rounded-xl border border-line bg-white p-6 transition-colors duration-150 hover:border-teal-400"
           >
             <p className="text-[0.8rem] font-bold uppercase tracking-[0.14em] text-teal-600">
               Full rebuild

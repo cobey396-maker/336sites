@@ -117,10 +117,10 @@ export function RebuildCard({ tier }: { tier: RebuildTier }) {
 
   return (
     <article
-      className={`relative flex w-full flex-col rounded-xl border p-7 transition-[box-shadow,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:p-8 ${
+      className={`relative flex w-full flex-col rounded-xl border p-7 transition-colors duration-150 md:p-8 ${
         featured
           ? "border-teal-700 bg-teal-900 text-teal-100 shadow-[var(--shadow-lift)] lg:-mt-4 lg:mb-[-1rem]"
-          : "border-line bg-white hover:-translate-y-1 hover:shadow-[var(--shadow-soft)]"
+          : "border-line bg-white hover:border-teal-400"
       }`}
     >
       {featured && site.holiday ? (

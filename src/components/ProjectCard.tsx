@@ -17,7 +17,7 @@ function Thumbnail({ project }: { project: Project }) {
           alt={`${project.name} website, ${project.imageAlt ?? "home page"}`}
           fill
           sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw"
-          className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+          className="object-cover object-top"
         />
       </div>
     );
@@ -56,7 +56,7 @@ function Thumbnail({ project }: { project: Project }) {
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white p-4 transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal-200 hover:shadow-[var(--shadow-lift)]">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white p-4 transition-colors duration-150 hover:border-teal-400">
       <Thumbnail project={project} />
 
       <div className="flex flex-1 flex-col p-3 pt-6">
@@ -99,7 +99,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
 export function ProjectCardCompact({ project }: { project: Project }) {
   return (
-    <article className="group rounded-xl border border-line bg-white p-4 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-[var(--shadow-lift)]">
+    <article className="group rounded-xl border border-line bg-white p-4 transition-colors duration-150 hover:border-teal-400">
       <Thumbnail project={project} />
       <div className="flex items-end justify-between gap-4 p-3 pt-5">
         <div>
