@@ -85,6 +85,23 @@
   --shadow-lift: none;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Motion contract. Every animation on the site pulls its curve and its
+     duration from here, so the whole page keeps one temperament: measured,
+     never bouncy. Dial the holiday loops up or down with the three --dur-*
+     values at the end — nothing else needs touching. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+  --stagger-step: 55ms;
+
+  /* Ambient holiday loops — slow on purpose. */
+  --dur-sway: 4.6s;
+  --dur-wave: 2.4s;
+  --dur-drop: 7.5s;
 }
 
 @layer base {
@@ -239,6 +256,28 @@
   .twinkle {
     animation: twinkle 3.2s ease-in-out infinite;
   }
+
+  /* Each bulb swings about the point it hangs from, not its own centre. */
+  .bulb-sway {
+    transform-origin: 50% 5%;
+    animation: bulb-sway var(--dur-sway) var(--ease-in-out-smooth) infinite;
+  }
+
+  .snow-bit {
+    animation: snow-drop var(--dur-drop) var(--ease-in-out-smooth) infinite;
+  }
+
+  .gb-rise {
+    animation: gb-rise 1.1s var(--ease-out-expo) 550ms both;
+  }
+
+  .gb-bob {
+    animation: gb-bob 5.2s var(--ease-in-out-smooth) 1.6s infinite;
+  }
+
+  .gb-wave {
+    animation: gb-wave var(--dur-wave) var(--ease-in-out-smooth) 1.4s infinite;
+  }
 }
 
 @keyframes twinkle {
@@ -251,6 +290,56 @@
   50% { transform: rotate(2.5deg); }
 }
 
+/* --- Holiday motion -------------------------------------------------------
+   Every loop below animates transform/opacity only, and every one ends its
+   100% keyframe on the state it should hold when motion is reduced: bulbs
+   level, arm down, gingerbread fully risen, snow bits already gone. The
+   reduced-motion block collapses each to that frame, so nothing is left
+   mid-swing and no content depends on an animation having run.
+   ------------------------------------------------------------------------ */
+
+/* Bulbs hang from the wire and swing about the point they hang from. */
+@keyframes bulb-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(7deg); }
+  75% { transform: rotate(-7deg); }
+}
+
+/* A clump breaks off the drift, tips over and falls away. */
+@keyframes snow-drop {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  6% { opacity: 0.95; }
+  70% { opacity: 0.8; }
+  100% {
+    transform: translate3d(var(--drift, 5px), var(--fall, 90px), 0) rotate(160deg);
+    opacity: 0;
+  }
+}
+
+/* Gingerbread rises from behind the mock, settles, then keeps waving. */
+@keyframes gb-rise {
+  0% { transform: translateY(78%) rotate(-5deg); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes gb-wave {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-26deg); }
+  65% { transform: rotate(-12deg); }
+}
+
+/* The whole figure breathes a little so the wave does not look detached. */
+@keyframes gb-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .twinkle { animation: none; opacity: 0.92; }
+  /* Bulbs hang level, the arm rests down, the gingerbread is already up and
+     the falling clumps simply never appear. */
+  .bulb-sway, .gb-wave, .gb-bob { animation: none; }
+  .gb-rise { animation: none; opacity: 1; transform: none; }
+  .snow-bit { animation: none; opacity: 0; }
 }

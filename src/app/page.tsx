@@ -7,7 +7,7 @@ import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
 import { processSteps, projects, services, stats } from "@/lib/content";
 import { rebuildTiers, repair, repairPriceNow, pilotOpen, usd } from "@/lib/pricing";
 import { site } from "@/lib/site";
-import { SnowCap, Snowflake } from "@/components/holiday/Decorations";
+import { GingerbreadPeek, SnowCap, Snowflake } from "@/components/holiday/Decorations";
 
 function Hero() {
   return (
@@ -92,7 +92,10 @@ function HeroVisual() {
       className="reveal relative mx-auto w-full max-w-xl [animation-delay:120ms] xl:max-w-none"
       aria-hidden="true"
     >
-      <div className="relative rounded-2xl border border-white/25 bg-white p-3">
+      {site.holiday ? (
+        <GingerbreadPeek className="pointer-events-none absolute -top-16 right-5 z-0 w-32 md:-top-[4.5rem] md:right-10 md:w-36" />
+      ) : null}
+      <div className="relative z-10 rounded-2xl border border-white/25 bg-white p-3">
         {site.holiday ? (
           <SnowCap className="pointer-events-none absolute inset-x-2 -top-2 h-4 w-[calc(100%-1rem)]" />
         ) : null}

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { SnowyTitle } from "@/components/holiday/Decorations";
+import { site } from "@/lib/site";
 
 export function Section({
   children,
@@ -66,13 +68,17 @@ export function SectionHeading({
       className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}
     >
       {eyebrow ? <Eyebrow tone={tone === "light" ? "light" : "default"}>{eyebrow}</Eyebrow> : null}
-      <h2
-        className={`mt-4 text-[clamp(2rem,1.3rem+3vw,3.2rem)] ${
-          tone === "light" ? "text-white" : ""
-        }`}
-      >
-        {title}
-      </h2>
+      {/* Snow only settles on the dark headings; the ones on a colour band
+          are already white, so a white drift would vanish into them. */}
+      <Capped capped={site.holiday && tone !== "light"}>
+        <h2
+          className={`text-[clamp(2rem,1.3rem+3vw,3.2rem)] ${
+            tone === "light" ? "text-white" : ""
+          }`}
+        >
+          {title}
+        </h2>
+      </Capped>
       {lead ? (
         <p
           className={`mt-5 text-[1.05rem] ${
@@ -83,5 +89,14 @@ export function SectionHeading({
         </p>
       ) : null}
     </header>
+  );
+}
+
+/** Adds a snow drift above its child, or gets out of the way entirely. */
+function Capped({ capped, children }: { capped: boolean; children: ReactNode }) {
+  return capped ? (
+    <SnowyTitle className="mt-4">{children}</SnowyTitle>
+  ) : (
+    <span className="mt-4 block">{children}</span>
   );
 }
