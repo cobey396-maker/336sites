@@ -111,6 +111,12 @@ Submissions POST to Formspree (`FORM_ENDPOINT` at the top of
 field catches bots. Clear `FORM_ENDPOINT` to fall back to opening the
 visitor's email client with the message pre-filled.
 
+## Lead finder
+
+`leads/` holds a separate, password-protected app for finding and texting
+leads. See [leads/README.md](leads/README.md). It has its own `package.json`
+and deploys as its own Vercel project (Root Directory: `leads`).
+
 ## Deploying
 
 The site is fully static, so any of these work:
