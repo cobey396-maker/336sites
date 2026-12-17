@@ -70,9 +70,7 @@ export default function ContactPage() {
               {channels.map(({ Icon, label, value, href, note }) => {
                 const content = (
                   <>
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-teal-50 text-teal-700">
-                      <Icon className="h-5 w-5" />
-                    </span>
+                    <Icon className="mt-1 h-5 w-5 shrink-0 text-teal-600" />
                     <span>
                       <span className="block text-[0.78rem] font-bold uppercase tracking-[0.13em] text-subtle">
                         {label}

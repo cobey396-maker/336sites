@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/Button";
 import { CTABand } from "@/components/CTABand";
 import { ProjectCardCompact } from "@/components/ProjectCard";
 import { Eyebrow, Section, SectionHeading } from "@/components/Section";
-import { ArrowRightIcon, CheckIcon, serviceIcons } from "@/components/Icons";
+import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
 import { processSteps, projects, services, stats } from "@/lib/content";
 import { rebuildTiers, repair, repairPriceNow, pilotOpen, usd } from "@/lib/pricing";
 import { site } from "@/lib/site";
@@ -113,23 +113,6 @@ function HeroVisual() {
         </div>
       </div>
 
-      <div className="absolute -bottom-6 -left-4 hidden rounded-xl border border-line bg-white p-4 shadow-[var(--shadow-lift)] sm:block">
-        <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-subtle">
-          PageSpeed
-        </p>
-        <p className="mt-1 flex items-baseline gap-1.5">
-          <span className="text-2xl font-extrabold text-ink">99</span>
-          <span className="text-[0.75rem] text-subtle">/ 100 mobile</span>
-        </p>
-        <div className="mt-2 h-1.5 w-28 overflow-hidden rounded-full bg-surface">
-          <span className="block h-full w-[99%] rounded-full bg-mint-500" />
-        </div>
-      </div>
-
-      <div className="absolute -right-3 top-8 hidden rounded-xl border border-line bg-white px-4 py-3 shadow-[var(--shadow-lift)] md:block">
-        <p className="text-[0.75rem] font-semibold text-ink">New quote request</p>
-        <p className="text-[0.7rem] text-subtle">2 minutes ago</p>
-      </div>
     </div>
   );
 }
@@ -137,44 +120,40 @@ function HeroVisual() {
 function ServicesPreview() {
   return (
     <Section>
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading
-          eyebrow="What I do"
-          title="Everything your business needs to look right online"
-          lead="Six services, one point of contact. Most clients start with a website and add a care plan once it is live."
-        />
-        <Link
-          href="/services"
-          className="group inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold text-teal-700"
-        >
-          All services
-          <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </Link>
-      </div>
+      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <SectionHeading
+            eyebrow="What I do"
+            title="Six services. One person. A quote form on every one."
+            lead="Most shops start with a repair and add a care plan once it is live."
+          />
+          <Link
+            href="/services"
+            className="group mt-7 inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold text-teal-700"
+          >
+            All six, with what each one covers
+            <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </div>
 
-      <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {services.slice(0, 3).map((service) => {
-          const Icon = serviceIcons[service.icon];
-          return (
+        {/* An editorial list rather than a card grid: the rows carry the
+            headline fact for each service, so there is something to read. */}
+        <ul className="divide-y divide-line border-y border-line">
+          {services.slice(0, 4).map((service) => (
             <li key={service.slug}>
               <Link
                 href={`/services#${service.slug}`}
-                className="group flex h-full flex-col rounded-xl border border-line bg-white p-7 transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-teal-200 hover:shadow-[var(--shadow-soft)]"
+                className="group grid gap-2 py-6 transition-colors duration-200 hover:bg-surface/60 sm:grid-cols-[13rem_1fr] sm:gap-8"
               >
-                <span className="grid h-12 w-12 place-items-center rounded-lg bg-teal-50 text-teal-700 transition-colors duration-300 group-hover:bg-teal-700 group-hover:text-white">
-                  <Icon className="h-6 w-6" />
-                </span>
-                <h3 className="mt-6 text-lg">{service.title}</h3>
-                <p className="mt-2.5 text-[0.95rem]">{service.summary}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-[0.9rem] font-semibold text-teal-700">
-                  Learn more
-                  <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
+                <h3 className="text-[1.05rem] text-ink transition-colors duration-200 group-hover:text-teal-700">
+                  {service.title}
+                </h3>
+                <p className="text-[0.95rem]">{service.summary}</p>
               </Link>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }
@@ -296,41 +275,6 @@ function PricingPreview() {
   );
 }
 
-function Testimonial() {
-  return (
-    <Section tone="surface">
-      <figure className="mx-auto max-w-3xl text-center">
-        <span className="text-5xl leading-none text-mint-500" aria-hidden="true">
-          &ldquo;
-        </span>
-        <blockquote className="mt-2 text-[clamp(1.25rem,1rem+1vw,1.65rem)] font-semibold leading-snug text-ink">
-          We went from a site nobody could find to the phone ringing every week.
-          The whole thing took three weeks and cost exactly what the quote said.
-        </blockquote>
-        <figcaption className="mt-7 flex items-center justify-center gap-3">
-          <span
-            className="grid h-11 w-11 place-items-center rounded-full bg-teal-50 text-[0.8rem] font-bold text-teal-700"
-            aria-hidden="true"
-          >
-            LL
-          </span>
-          <span className="text-left">
-            <span className="block text-[0.95rem] font-semibold text-ink">
-              Placeholder Name
-            </span>
-            <span className="block text-[0.85rem] text-subtle">
-              Owner, Larrys Lawn Care
-            </span>
-          </span>
-        </figcaption>
-        <p className="mt-6 text-[0.78rem] uppercase tracking-[0.14em] text-subtle">
-          Placeholder testimonial — swap for a real quote
-        </p>
-      </figure>
-    </Section>
-  );
-}
-
 export default function HomePage() {
   return (
     <>
@@ -339,7 +283,6 @@ export default function HomePage() {
       <Process />
       <WorkPreview />
       <PricingPreview />
-      <Testimonial />
       <CTABand />
     </>
   );

@@ -70,13 +70,12 @@ export default function PricingPage() {
 
       {/* 3 — Care plans */}
       <Section tone="mint">
-        <SectionHeading
-          eyebrow="Care plans"
-          title="Keep the thing that takes your calls working"
-          lead="Monthly, cancel any time. A form that broke in March and got noticed in June is the most expensive thing on your site."
-          align="center"
-        />
-        <div className="mt-14">
+        <div className="grid gap-12 lg:grid-cols-[0.58fr_1.42fr] lg:items-start lg:gap-12">
+          <SectionHeading
+            eyebrow="Care plans"
+            title="Keep the thing that takes your calls working"
+            lead="Monthly, cancel any time. A form that broke in March and got noticed in June is the most expensive thing on your site."
+          />
           <CarePlanGrid />
         </div>
       </Section>
@@ -95,12 +94,8 @@ export default function PricingPage() {
       </Section>
 
       <Section tone="surface">
-        <SectionHeading
-          eyebrow="Questions"
-          title="The things everyone asks"
-          align="center"
-        />
-        <div className="mx-auto mt-12 max-w-3xl">
+        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-start lg:gap-16">
+          <SectionHeading eyebrow="Questions" title="The things everyone asks" />
           <FAQ />
         </div>
       </Section>

@@ -46,39 +46,42 @@ export default function PortfolioPage() {
       </Section>
 
       <Section tone="surface">
-        <SectionHeading
-          eyebrow="What they have in common"
-          title="Different industries, the same three jobs"
-          lead="Look good enough to trust, load fast enough to keep, and make the next step obvious."
-          align="center"
-        />
-        <ol className="mt-14 grid gap-6 md:grid-cols-3">
-          {[
-            {
-              n: "01",
-              t: "Earn trust fast",
-              d: "Clear design, real photos and proof that you do the work.",
-            },
-            {
-              n: "02",
-              t: "Load in under a second",
-              d: "On a phone, on mobile data, in a parking lot.",
-            },
-            {
-              n: "03",
-              t: "Make contact easy",
-              d: "Tap to call, short forms, no hunting for a phone number.",
-            },
-          ].map((item) => (
-            <li key={item.n} className="rounded-xl border border-line bg-white p-7">
-              <span className="text-[0.8rem] font-extrabold tracking-[0.16em] text-mint-700">
-                {item.n}
-              </span>
-              <h3 className="mt-3 text-lg">{item.t}</h3>
-              <p className="mt-2.5 text-[0.95rem]">{item.d}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <SectionHeading
+            eyebrow="What they have in common"
+            title="Different industries, the same three jobs"
+            lead="Look good enough to trust, load fast enough to keep, and make the next step obvious."
+          />
+          {/* Numbered rows, not a three-up card grid: each line is read, not
+              scanned as a tile. */}
+          <ol className="divide-y divide-line border-y border-line">
+            {[
+              {
+                n: "01",
+                t: "Earn trust fast",
+                d: "Clear design, real photos and proof that you do the work.",
+              },
+              {
+                n: "02",
+                t: "Load in under a second",
+                d: "On a phone, on mobile data, in a parking lot.",
+              },
+              {
+                n: "03",
+                t: "Make contact easy",
+                d: "Tap to call, short forms, no hunting for a phone number.",
+              },
+            ].map((item) => (
+              <li key={item.n} className="grid gap-x-5 gap-y-1 py-6 sm:grid-cols-[2.5rem_11rem_1fr]">
+                <span className="text-[0.8rem] font-extrabold tracking-[0.16em] text-mint-700">
+                  {item.n}
+                </span>
+                <h3 className="text-[1.05rem]">{item.t}</h3>
+                <p className="text-[0.95rem]">{item.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Section>
 
       <Section tone="mint">

@@ -18,10 +18,6 @@ export function CTABand({
             className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(to_right,rgb(255_255_255/0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.06)_1px,transparent_1px)] [background-size:72px_72px]"
             aria-hidden="true"
           />
-          <div
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-mint-500/20 blur-3xl"
-            aria-hidden="true"
-          />
           {site.holiday ? (
             <div className="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true">
               <Ornament

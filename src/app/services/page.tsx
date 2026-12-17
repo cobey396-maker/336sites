@@ -50,10 +50,10 @@ export default function ServicesPage() {
                 id={service.slug}
                 className="scroll-mt-28 rounded-xl border border-line bg-white p-7 transition-[border-color,box-shadow] duration-300 hover:border-teal-200 hover:shadow-[var(--shadow-soft)] md:p-9"
               >
-                <span className="grid h-12 w-12 place-items-center rounded-lg bg-teal-50 text-teal-700">
-                  <Icon className="h-6 w-6" />
-                </span>
-                <h2 className="mt-6 text-xl">{service.title}</h2>
+                <h2 className="flex items-center gap-3 text-xl">
+                  <Icon className="h-5 w-5 shrink-0 text-teal-600" />
+                  {service.title}
+                </h2>
                 <p className="mt-3 text-[1rem]">{service.summary}</p>
                 <ul className="mt-6 space-y-2.5">
                   {service.bullets.map((bullet) => (
