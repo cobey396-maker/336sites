@@ -11,20 +11,22 @@ import { site } from "@/lib/site";
  */
 const FORM_ENDPOINT = "https://formspree.io/f/xoeqjzyk";
 
+// Bands bracket the live offers in src/lib/pricing.ts: repair, then the
+// three rebuild tiers.
 const budgets = [
-  "Under $300",
-  "$300 – $600",
-  "$600 – $900",
-  "$900+",
+  "Repair only (under $600)",
+  "$1,200 – $1,600",
+  "$1,600 – $2,000",
+  "$2,000+",
   "Not sure yet",
 ];
 
 const projectTypes = [
-  "New website",
-  "Redesign of an existing site",
-  "Online store or booking",
-  "SEO / performance help",
-  "Something else",
+  "48-Hour Lead Leak Repair",
+  "Full rebuild",
+  "Care plan",
+  "Missed-Call Text-Back",
+  "Not sure yet",
 ];
 
 type Status = "idle" | "sending" | "sent" | "error";

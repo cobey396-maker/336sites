@@ -1,6 +1,7 @@
 /**
- * Marketing content. Copy here is real-sounding but written to be edited —
- * swap project names, results and prices for your own.
+ * Marketing content: services, portfolio, process and FAQs.
+ *
+ * Every price lives in src/lib/pricing.ts — never hardcode one here.
  */
 
 export type Service = {
@@ -22,7 +23,7 @@ export const services: Service[] = [
       "Custom design — no recycled templates",
       "Copywriting help for every page",
       "Contact forms, click-to-call and maps",
-      "Live in 2–3 weeks, not 2–3 months",
+      "Quote form, spam filter and call bar on every build",
     ],
   },
   {
@@ -149,103 +150,6 @@ export const projects: Project[] = [
   },
 ];
 
-export type Tier = {
-  slug: string;
-  name: string;
-  price: string;
-  cadence: string;
-  bestFor: string;
-  summary: string;
-  features: string[];
-  featured?: boolean;
-};
-
-/** Priced by the page. */
-export const tiers: Tier[] = [
-  {
-    slug: "starter",
-    name: "Starter",
-    price: "$200",
-    cadence: "one-time · 1–2 pages",
-    bestFor: "New businesses",
-    summary: "A home page and one more — enough to be found and called.",
-    features: [
-      "Home page plus one other",
-      "Mobile and tablet layouts",
-      "Contact form to your inbox",
-      "Google Business linked",
-      "Two rounds of revisions",
-      "Two months of free fixes",
-    ],
-  },
-  {
-    slug: "business",
-    name: "Business",
-    price: "$500",
-    cadence: "one-time · 3–5 pages",
-    bestFor: "Established local businesses",
-    summary: "Home, services, about and contact. What most businesses need.",
-    features: [
-      "Everything in Starter",
-      "Services and about pages",
-      "Local search setup included",
-      "Photo gallery or reviews section",
-      "Two rounds of revisions",
-      "Two months of free fixes",
-    ],
-    featured: true,
-  },
-  {
-    slug: "pro",
-    name: "Pro",
-    price: "$800",
-    cadence: "one-time · 6–8 pages",
-    bestFor: "Multi-service businesses",
-    summary: "A page per service or location, plus booking or quote flows.",
-    features: [
-      "Everything in Business",
-      "A page per service or location",
-      "Booking or quote request flow",
-      "Copywriting for three pages",
-      "Analytics dashboard set up",
-      "Two months of free fixes",
-    ],
-  },
-];
-
-export type CarePlan = {
-  name: string;
-  price: string;
-  summary: string;
-  features: string[];
-  featured?: boolean;
-};
-
-export const carePlans: CarePlan[] = [
-  {
-    name: "Hosting & maintenance",
-    price: "$100",
-    summary: "Hosting, backups, updates and small content changes handled for you.",
-    features: [
-      "Managed hosting + SSL",
-      "Backups and updates",
-      "Small content edits",
-      "Fixes covered after the free two months",
-    ],
-    featured: true,
-  },
-  {
-    name: "Analytics reports",
-    price: "$40",
-    summary: "A short monthly email: visits, calls, forms, and what to do about it.",
-    features: [
-      "Monthly traffic summary",
-      "Calls and form submissions",
-      "Plain-English recommendations",
-    ],
-  },
-];
-
 export const processSteps = [
   {
     step: "01",
@@ -272,7 +176,7 @@ export const processSteps = [
 export const faqs = [
   {
     q: "How long does a website take?",
-    a: "Most builds go live about two weeks after I have your content. A single landing page can take just a few days.",
+    a: "A Lead Leak Repair is done within 48 hours of verified admin access. A full rebuild runs about two weeks from the day I have your content.",
   },
   {
     q: "Do I own the site when it is done?",
@@ -280,11 +184,11 @@ export const faqs = [
   },
   {
     q: "What if I do not have photos or copy?",
-    a: "That is normal. Every package includes copywriting help, and I can source licensed photography or point you to a local photographer. Nothing stalls because you are not a writer.",
+    a: "That is normal. Rebuilds include copywriting help, and I can source licensed photography or point you to a local photographer. Nothing stalls because you are not a writer.",
   },
   {
     q: "Are there hidden fees?",
-    a: "No. The quote covers design and build. The only ongoing costs are your domain (about $15/year) and hosting, which is included in the $100/month hosting & maintenance plan. Fixes are free for two months after launch, then $50 each.",
+    a: "No. The repair is paid in full up front; rebuilds are 50% deposit and 50% before DNS cutover. Your domain and hosting are billed to you directly, because you own both. Care plans are monthly and you can cancel any time.",
   },
   {
     q: "Can you work with businesses outside Greensboro?",

@@ -9,7 +9,7 @@ import { processSteps, services } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Website design, redesigns, local SEO, online stores, care plans and performance audits for small businesses in Greensboro and across the Triad.",
+    "Lead leak repairs, full rebuilds, local SEO, care plans and missed-call text-back for small businesses in Greensboro and across the Triad.",
 };
 
 const included = [
@@ -27,7 +27,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Everything from a first website to the ongoing upkeep"
-        lead="Most clients start with a build and stay on a care plan. Pick one service or the whole lot — the scope and the price are agreed before any work starts."
+        lead="Most shops start with a 48-hour repair and stay on a care plan. Pick one or the whole lot — scope and price are agreed before any work starts."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/contact" size="lg">

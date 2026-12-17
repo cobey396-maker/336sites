@@ -4,7 +4,8 @@ import { CTABand } from "@/components/CTABand";
 import { ProjectCardCompact } from "@/components/ProjectCard";
 import { Eyebrow, Section, SectionHeading } from "@/components/Section";
 import { ArrowRightIcon, CheckIcon, serviceIcons } from "@/components/Icons";
-import { processSteps, projects, services, stats, tiers } from "@/lib/content";
+import { processSteps, projects, services, stats } from "@/lib/content";
+import { rebuildTiers, repair, repairPriceNow, pilotOpen, usd } from "@/lib/pricing";
 import { site } from "@/lib/site";
 import { SnowCap, Snowflake } from "@/components/holiday/Decorations";
 
@@ -236,36 +237,59 @@ function WorkPreview() {
 function PricingPreview() {
   return (
     <Section tone="mint">
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
         <SectionHeading
           eyebrow="Pricing"
-          title="Fixed prices, published up front"
-          lead="No discovery-call runaround before you find out what things cost. Packages start at the price below and the quote never moves unless the scope does."
+          title="Start by plugging the leak"
+          lead="Most sites do not need replacing. They need the quote form to work. That is a fixed price, published up front, and you only pay if it works."
         />
-        <div className="grid gap-4 sm:grid-cols-3">
-          {tiers.map((tier) => (
-            <Link
-              key={tier.slug}
-              href="/pricing"
-              className={`group rounded-xl border p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-soft)] ${
-                tier.featured
-                  ? "border-teal-700 bg-white"
-                  : "border-line bg-white hover:border-teal-200"
-              }`}
-            >
-              <p className="text-[0.8rem] font-bold uppercase tracking-[0.14em] text-teal-600">
-                {tier.name}
-              </p>
-              <p className="mt-3 text-2xl font-extrabold tracking-tight text-ink">
-                {tier.price}
-              </p>
-              <p className="mt-1 text-[0.8rem] text-subtle">{tier.cadence}</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-teal-700">
-                Details
-                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Link
+            href="/pricing"
+            className="group rounded-xl border border-teal-700 bg-teal-900 p-6 text-teal-100 transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
+          >
+            <p className="text-[0.8rem] font-bold uppercase tracking-[0.14em] text-mint-300">
+              {repair.name}
+            </p>
+            <p className="mt-3 flex items-baseline gap-2">
+              {pilotOpen ? (
+                <span className="text-[0.95rem] font-semibold text-teal-300 line-through decoration-teal-500 decoration-2">
+                  {usd(repair.listPrice)}
+                </span>
+              ) : null}
+              <span className="text-2xl font-extrabold tracking-tight text-white">
+                {usd(repairPriceNow)}
               </span>
-            </Link>
-          ))}
+            </p>
+            <p className="mt-1 text-[0.8rem] text-teal-300">
+              {pilotOpen
+                ? `${repair.pilotSpotsRemaining} of ${repair.pilotTotalSpots} pilot spots left`
+                : "one-time"}
+            </p>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-mint-300">
+              See what gets fixed
+              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </Link>
+
+          <Link
+            href="/pricing"
+            className="group rounded-xl border border-line bg-white p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-[var(--shadow-soft)]"
+          >
+            <p className="text-[0.8rem] font-bold uppercase tracking-[0.14em] text-teal-600">
+              Full rebuild
+            </p>
+            <p className="mt-3 text-2xl font-extrabold tracking-tight text-ink">
+              from {usd(rebuildTiers[0].price)}
+            </p>
+            <p className="mt-1 text-[0.8rem] text-subtle">
+              {rebuildTiers.length} tiers · you own the code
+            </p>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-teal-700">
+              Compare tiers
+              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </Link>
         </div>
       </div>
     </Section>

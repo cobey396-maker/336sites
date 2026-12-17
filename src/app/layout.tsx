@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Snowfall } from "@/components/holiday/Snowfall";
 import { site } from "@/lib/site";
+import { addOns, rebuildTiers, repair, repairPriceNow } from "@/lib/pricing";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -65,7 +66,23 @@ const jsonLd = {
     addressRegion: "NC",
     addressCountry: "US",
   },
-  priceRange: "$$",
+  priceRange: `$${repairPriceNow}-$${rebuildTiers[rebuildTiers.length - 1].price}`,
+  // Prices come straight from src/lib/pricing.ts so structured data cannot
+  // drift from what the pricing page shows.
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Website services",
+    itemListElement: [
+      { name: repair.name, price: repairPriceNow },
+      ...rebuildTiers.map((t) => ({ name: `${t.name} rebuild`, price: t.price })),
+      ...addOns.map((a) => ({ name: a.name, price: a.price })),
+    ].map(({ name, price }) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+      price: String(price),
+      priceCurrency: "USD",
+    })),
+  },
 };
 
 export default function RootLayout({

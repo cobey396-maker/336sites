@@ -55,7 +55,7 @@ export function Header() {
         Skip to content
       </a>
 
-      <div className="container-x flex h-19 items-center justify-between gap-6">
+      <div className="container-x flex h-19 items-center justify-between gap-3 md:gap-6">
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -95,13 +95,23 @@ export function Header() {
           <ButtonLink href="/contact">Get a quote</ButtonLink>
         </div>
 
+        {/* Tap-to-call, always visible on mobile — the fastest path for a
+            visitor standing on a job site. */}
+        <a
+          href={site.phoneHref}
+          aria-label={`Call ${site.phone}`}
+          className="inline-grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-teal-700 text-white transition-colors duration-200 hover:bg-teal-600 lg:hidden"
+        >
+          <PhoneIcon className="h-[1.1rem] w-[1.1rem]" />
+        </a>
+
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="inline-grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:bg-surface lg:hidden"
+          className="-ml-1 inline-grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:bg-surface lg:hidden"
         >
           {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
         </button>

@@ -24,7 +24,7 @@ src/
     page.tsx          Home
     services/         Services
     portfolio/        Portfolio
-    pricing/          Pricing + care plans + FAQ
+    pricing/          Repair, rebuilds, care plans, add-on, FAQ
     contact/          Contact form and details
     globals.css       Design tokens (colours, type, radii, shadows)
     sitemap.ts        /sitemap.xml
@@ -33,7 +33,8 @@ src/
   components/         Header, Footer, Button, cards, form, icons…
   lib/
     site.ts           Business details — phone, email, hours, socials
-    content.ts        Services, portfolio, pricing, FAQs, process steps
+    content.ts        Services, portfolio, FAQs, process steps
+    pricing.ts        Every price, package and Stripe link — single source
 ```
 
 ## Design system
@@ -65,14 +66,43 @@ Everything below is a deliberate placeholder.
    results are invented. The thumbnails are generated placeholders; swap
    `Thumbnail` in `src/components/ProjectCard.tsx` for `next/image`
    screenshots when you have them.
-4. **Pricing** (real: $200 / $500 / $800, $100/mo hosting) — when it changes,
-   update `tiers` and `carePlans` in `src/lib/content.ts`, `comparisonRows`
-   and the meta description in `src/app/pricing/page.tsx`, and the `budgets`
-   in `src/components/ContactForm.tsx`.
+4. **Pricing** — all real. Everything lives in `src/lib/pricing.ts`; see
+   [Pricing and checkout](#pricing-and-checkout) below.
 5. **Testimonial** — the quote on the home page (`Testimonial` in
    `src/app/page.tsx`) is marked as a placeholder on the page itself.
 6. **Client logos** — the "Trusted by" strip on the home page uses
    `ClientLogoPlaceholder`.
+
+## Pricing and checkout
+
+Every price on the site comes from `src/lib/pricing.ts`. Nothing else
+hardcodes one — the pricing page, the home teaser, the contact form's budget
+bands and the JSON-LD `offers` all read from it.
+
+| Offer | Price |
+| --- | --- |
+| 48-Hour Lead Leak Repair | $599 list, $399 pilot for the first 3 shops |
+| Rebuild — Starter / Standard / Pro | $1,200 / $1,600 / $2,000 |
+| Care plans — Watch / Protect / Growth | $99 / $199 / $349 a month |
+| Missed-Call Text-Back add-on | $349 one-time plus carrier fees |
+
+Two fields you will edit often:
+
+- `repair.pilotSpotsRemaining` — count it down as pilot shops book. At `0`
+  the strike-through pilot price disappears and the list price takes over
+  everywhere, with no other edits.
+- `carePlans[].comingSoon` — Growth is flagged, so its card shows "Coming
+  soon" and a waitlist CTA instead of a buy button.
+
+### Stripe Payment Links
+
+`checkoutLinks` maps each offer to a `STRIPE_LINK_*` environment variable,
+listed in `.env.example`. They are read in server components only, so nothing
+reaches the browser beyond the rendered href.
+
+Any offer without a link falls back to **Book your free audit** pointing at
+`/contact`, so the page is fully usable with none of them set. No Stripe
+resources are created by this repo.
 
 ## Contact form
 
