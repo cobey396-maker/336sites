@@ -8,9 +8,10 @@ import nextTypeScript from "eslint-config-next/typescript";
  */
 const config = [
   {
+    // leads/ is a separate app with its own lint config.
     // .claude/skills holds vendored third-party skill libraries, not project
     // source — they are not ours to lint or fix.
-    ignores: [".next/**", "out/**", "next-env.d.ts", ".claude/**"],
+    ignores: [".next/**", "out/**", "next-env.d.ts", ".claude/**", "leads/**"],
   },
   ...nextCoreWebVitals,
   ...nextTypeScript,
